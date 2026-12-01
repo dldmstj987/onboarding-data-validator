@@ -1,0 +1,41 @@
+{
+  "domain": "school_members",
+  "description": "신규 도입처 회원 기초 데이터",
+  "table": "school_members",
+  "columns": [
+    {
+      "key": "org_code",
+      "label": "기관코드",
+      "required": true,
+      "pattern": "^[A-Z0-9]{6}$",
+      "formatMessage": "영문 대문자+숫자 6자리여야 합니다. (예: SCH001)",
+      "normalize": "upper"
+    },
+    {
+      "key": "user_name",
+      "label": "이름",
+      "required": true
+    },
+    {
+      "key": "phone",
+      "label": "연락처",
+      "required": true,
+      "pattern": "^010-\\d{4}-\\d{4}$",
+      "formatMessage": "010-XXXX-XXXX 형식이어야 합니다.",
+      "normalize": "phone"
+    },
+    {
+      "key": "reg_date",
+      "label": "등록일",
+      "required": true,
+      "type": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "formatMessage": "YYYY-MM-DD 형식이어야 합니다.",
+      "normalize": "date"
+    }
+  ],
+  "uniqueKeys": [["org_code", "user_name", "phone"]],
+  "sql": {
+    "conflictKeys": ["org_code", "user_name", "phone"]
+  }
+}
